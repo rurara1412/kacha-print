@@ -16,3 +16,5 @@ th{background:#fdf6fa}
 footer{margin-top:40px;font-size:.85rem;color:var(--soft);text-align:center}
 footer a{color:var(--soft)}
 .btn{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:8px 18px;color:var(--ink);text-decoration:none;font-weight:700;box-shadow:2px 2px 0 var(--ink);background:var(--pink);color:#fff}
+.alert{background:#ffe3ee;border:2px solid #d4456f;border-radius:14px;padding:12px 14px;font-size:.92rem;margin:14px 0}
+.alert>b:first-child{display:block;color:#d4456f;font-size:1rem;margin-bottom:2px}
