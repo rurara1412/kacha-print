@@ -187,7 +187,7 @@ details.calib p{font-size:.82rem;margin:6px 0}
 .warn{color:#d4456f;font-weight:700}
 
 .install{align-items:center;gap:6px}
-.sheet-bg{position:fixed;inset:0;background:rgba(74,63,85,.35);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet-bg{position:fixed;inset:0;height:100vh;height:100dvh;background:rgba(74,63,85,.35);display:flex;align-items:flex-end;justify-content:center;z-index:20}
 .sheet{width:min(520px,100%);background:#fff;border:2px solid var(--ink);border-bottom:0;border-radius:24px 24px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));text-align:center}
 .sheet h3{margin:0 0 10px;font-size:1.05rem;font-weight:900}
 .sheet img{max-width:100%;max-height:34vh;border-radius:8px;box-shadow:0 4px 16px rgba(74,63,85,.18);background:#fff}
@@ -251,7 +251,7 @@ details.calib p{font-size:.82rem;margin:6px 0}
 .libtools{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.8rem;color:var(--ink-soft)}
 .legal{margin-top:24px;font-size:.78rem;color:var(--ink-soft);text-align:center}
 .legal a{color:var(--ink-soft)}
-.editor{max-height:94vh;overflow-y:auto;text-align:left}
+.editor{max-height:94vh;max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;text-align:left}
 .ed-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 .ed-head h3{margin:0;white-space:nowrap}
 .sheet.editor .ed-head .btn,.sheet.editor .ed-tools .btn{width:auto;padding:6px 14px}
@@ -271,8 +271,28 @@ details.calib p{font-size:.82rem;margin:6px 0}
 .li .ib.cut{bottom:-6px;left:-6px}
 .q b{font-weight:900}.q.good b{color:#1f9d6b}.q.mid b{color:#c98a00}.q.bad b{color:#d4456f}
 .top-acts{display:flex;gap:8px;align-items:center;flex:none}
-.igsheet{max-width:560px}
-.iglabel{margin-top:14px;font-weight:900;font-size:.92rem}
+.ig-bg{align-items:center;padding:12px}
+.igsheet{display:flex;flex-direction:column;width:min(560px,100%);max-height:calc(100dvh - 24px);background:#fff;border:2px solid var(--ink);border-radius:24px;overflow:hidden;text-align:left}
+.ig-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1.5px solid var(--line)}
+.ig-head h3{margin:0;font-size:1.1rem;font-weight:900}
+.ig-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 16px 16px}
+.ig-foot{flex:none;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--line);background:#fff}
+.ig-foot .btn{flex:1;min-height:44px}
+.ig-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.ig-recent{margin:0;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto}
+.ig-recent:empty{display:none}
+.ig-zoom{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:.85rem}
+.ig-zoom input{flex:1}
+.ig-color{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;margin-left:auto}
+.ig-color input{width:34px;height:30px;border:0;padding:0;background:none}
+.ig-checks .switch{margin:0}
+.igsheet .seg.wide button{padding:8px 4px}
+.igsheet .btn.small{min-height:36px}
+@media (max-width:860px){
+  .ig-bg{padding:0;align-items:stretch}
+  .igsheet{width:100%;max-height:none;height:100vh;height:100dvh;border:0;border-radius:0;padding-top:env(safe-area-inset-top,0px)}
+}
+.iglabel{margin-top:12px;font-weight:900;font-size:.92rem}
 .iglabel small{font-weight:500;color:var(--ink-soft);font-size:.75rem;margin-left:4px}
 .ig-stage{position:relative;margin-top:6px;border-radius:12px;overflow:hidden;background:#f5f1f8;display:flex;justify-content:center;align-items:center;min-height:180px}
 .ig-stage canvas{display:block;touch-action:none;cursor:grab}
@@ -283,6 +303,16 @@ details.calib p{font-size:.82rem;margin:6px 0}
 .igtiles span{position:absolute;top:4px;left:4px;background:var(--ink);color:#fff;border-radius:999px;font-size:.72rem;font-weight:900;padding:1px 8px}
 #igRecent .thumb{width:52px;height:52px}
 @media (max-width:860px){.top .btn.small{padding:5px 10px;font-size:.76rem}}
+.gate-bg{z-index:40;align-items:center}
+.gate{max-width:520px;border-bottom:2px solid var(--ink);border-radius:24px;margin:12px}
+.gate h3{margin:0;font-size:1.25rem;font-weight:900}
+.gate-alert{margin:12px 0;background:var(--pink-soft);border:2px solid #d4456f;border-radius:14px;padding:10px 12px;font-size:.86rem;line-height:1.7}
+.gate-alert>b:first-child{display:block;color:#d4456f;font-size:.95rem}
+.gate-list{margin:8px 0;padding-left:1.2em;font-size:.86rem;line-height:1.7}
+.gate-list li{margin:4px 0}
+.gate .hint a{color:var(--ink);font-weight:700}
+.gate-check{margin:12px 0 4px;font-weight:700;align-items:flex-start}
+.gate-check input{flex:none;margin-top:3px}
 </style>
 </head>
 <body>
@@ -636,65 +666,97 @@ details.calib p{font-size:.82rem;margin:6px 0}
     </div>
   </div>
 </div>
-<div class="sheet-bg editor-bg" id="igTool" hidden>
-  <div class="sheet editor igsheet" role="dialog" aria-modal="true" aria-labelledby="igTitle">
-    <div class="ed-head"><h3 id="igTitle">IG 宮格切圖</h3><button class="btn small" id="igClose">關閉</button></div>
-    <p class="hint" style="margin-top:0">把一張圖切成 3／6／9 張貼文，依序發文後會在 IG 個人頁拼回完整的一張圖。圖片只在你的手機上處理。</p>
+<div class="sheet-bg ig-bg" id="igTool" hidden>
+  <div class="igsheet" role="dialog" aria-modal="true" aria-labelledby="igTitle">
+    <div class="ig-head">
+      <h3 id="igTitle">IG 宮格切圖</h3>
+      <button class="btn small" id="igClose">關閉</button>
+    </div>
+    <div class="ig-body">
+      <p class="hint" style="margin-top:0">把一張圖切成 3／6／9 張貼文，依序發文後會在 IG 個人頁拼回完整的一張圖。圖片只在您的手機上處理。</p>
 
-    <div class="iglabel">1. 選一張圖</div>
-    <div class="row" style="margin-top:4px">
-      <button class="btn small pink" id="igPick">選擇圖片</button>
-      <input type="file" id="igFile" accept="image/*" hidden>
-    </div>
-    <div class="thumbs" id="igRecent"></div>
+      <div class="ig-row">
+        <button class="btn small pink" id="igPick">選擇圖片</button>
+        <input type="file" id="igFile" accept="image/*" hidden>
+        <div class="thumbs ig-recent" id="igRecent"></div>
+      </div>
 
-    <div class="iglabel">2. 宮格數量</div>
-    <div class="seg wide" id="igRows">
-      <button data-r="1" aria-pressed="false">3 格（1 排）</button>
-      <button data-r="2" aria-pressed="false">6 格（2 排）</button>
-      <button data-r="3" aria-pressed="true">9 格（3 排）</button>
-    </div>
+      <div class="iglabel">宮格數量</div>
+      <div class="seg wide" id="igRows">
+        <button data-r="1" aria-pressed="false">3 格</button>
+        <button data-r="2" aria-pressed="false">6 格</button>
+        <button data-r="3" aria-pressed="true">9 格</button>
+      </div>
 
-    <div class="iglabel">3. 每張貼文的比例</div>
-    <div class="seg wide" id="igShape">
-      <button data-s="34" aria-pressed="true">3:4（建議）</button>
-      <button data-s="45" aria-pressed="false">4:5</button>
-      <button data-s="11" aria-pressed="false">1:1 舊版</button>
-    </div>
-    <p class="hint" id="igShapeHint"></p>
-    <p class="hint q" id="igQ"></p>
+      <div class="iglabel">每張比例</div>
+      <div class="seg wide" id="igShape">
+        <button data-s="34" aria-pressed="true">3:4 建議</button>
+        <button data-s="45" aria-pressed="false">4:5</button>
+        <button data-s="11" aria-pressed="false">1:1 舊版</button>
+      </div>
+      <p class="hint" id="igShapeHint"></p>
 
-    <div class="iglabel">4. 調整位置 <small>拖曳移動、滾輪或雙指縮放</small></div>
-    <div class="ig-stage" id="igStage">
-      <canvas id="igCanvas"></canvas>
-      <div class="ig-empty" id="igEmpty">先選一張圖</div>
-    </div>
-    <label class="field">縮放 <input type="range" id="igZoom" min="0.4" max="4" step="0.01" value="1"></label>
-    <div class="row">
-      <button class="btn small" id="igCenter">置中</button>
-      <button class="btn small" id="igFit">完整放入</button>
-      <label class="switch" style="margin:0"><input type="checkbox" id="igNums" checked> 顯示發文順序</label>
-      <label class="switch" style="margin:0"><input type="checkbox" id="igSharp" checked> 放大時自動銳化</label>
-    </div>
-    <div class="row">
-      <span style="font-size:.85rem">空白處顏色</span>
-      <input type="color" id="igBg" value="#ffffff" aria-label="空白處顏色">
-    </div>
+      <div class="iglabel">調整位置 <small>拖曳移動，雙指或滾輪縮放</small></div>
+      <div class="ig-stage" id="igStage">
+        <canvas id="igCanvas"></canvas>
+        <div class="ig-empty" id="igEmpty">先選一張圖</div>
+      </div>
+      <p class="hint q" id="igQ"></p>
+      <div class="ig-zoom">
+        <label for="igZoom">縮放</label>
+        <input type="range" id="igZoom" min="0.4" max="4" step="0.01" value="1">
+      </div>
+      <div class="ig-row">
+        <button class="btn small" id="igCenter">置中</button>
+        <button class="btn small" id="igFit">完整放入</button>
+        <label class="ig-color">空白處 <input type="color" id="igBg" value="#ffffff" aria-label="空白處顏色"></label>
+      </div>
+      <div class="ig-row ig-checks">
+        <label class="switch"><input type="checkbox" id="igNums" checked> 顯示發文順序</label>
+        <label class="switch"><input type="checkbox" id="igSharp" checked> 放大時自動銳化</label>
+      </div>
 
-    <div class="iglabel">5. 下載</div>
-    <div class="acts">
-      <button class="btn pink" id="igShare" hidden>全部存到手機（分享）</button>
-      <button class="btn butter" id="igZip">下載 ZIP 壓縮檔</button>
+      <div class="igtiles" id="igTiles"></div>
+      <div class="guide" style="margin-top:12px">
+        <b>發文順序很重要</b>
+        <ol>
+          <li>IG 最新的貼文排在左上角，所以要從 <b>01（右下角）</b>開始發，最後發左上角那張。</li>
+          <li>每張單獨發一篇，不要放在同一則多圖貼文裡。</li>
+          <li>發文前先確認：原本的貼文數最好是 3 的倍數，置頂貼文先取消置頂，不然會錯位。</li>
+          <li>IG 上傳時會再壓縮一次。到 IG App 的「設定 → 資料用量和媒體品質」打開「以最高畫質上傳」，畫質會比較好。</li>
+        </ol>
+      </div>
     </div>
-    <div class="igtiles" id="igTiles"></div>
-    <div class="guide" style="margin-top:12px">
-      <b>發文順序很重要</b>
-      <ol>
-        <li>IG 最新的貼文排在左上角，所以要從 <b>01（右下角）</b>開始發，最後發左上角那張。</li>
-        <li>每張單獨發一篇，不要放在同一則多圖貼文裡。</li>
-        <li>發文前先確認：原本的貼文數最好是 3 的倍數，置頂貼文先取消置頂，不然會錯位。</li>
-        <li>IG 上傳時會再壓縮一次。到 IG App 的「設定 → 資料用量和媒體品質」打開「以最高畫質上傳」，畫質會比較好。</li>
-      </ol>
+    <div class="ig-foot">
+      <button class="btn pink" id="igShare" hidden>存到手機</button>
+      <button class="btn butter" id="igZip">下載 ZIP</button>
+    </div>
+  </div>
+</div>
+<div class="sheet-bg gate-bg" id="termsGate">
+  <div class="sheet editor gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div id="gateMain">
+      <h3 id="gateTitle">歡迎使用咔嚓印印</h3>
+      <p class="hint" style="margin-top:4px">開始使用前，請先閱讀並同意以下使用條款重點。</p>
+      <div class="gate-alert"><b>防詐騙提醒</b>本網站目前完全免費，<b>不會</b>以電話、簡訊、LINE 或社群私訊要求您付款、轉帳、操作 ATM 或網路銀行，也<b>不會</b>索取您的密碼、信用卡資料或簡訊驗證碼。遇到可疑訊息，請撥打 <b>165</b> 反詐騙諮詢專線。</div>
+      <ul class="gate-list">
+        <li><b>照片在您的裝置上處理。</b>您放進排版的照片和素材只存在您的瀏覽器裡，不會上傳到我們的伺服器。</li>
+        <li><b>請只使用您有權使用的圖片。</b>未經授權使用官方照片、角色圖像或商標可能構成侵權，責任由上傳者自負。</li>
+        <li><b>禁止違法用途。</b>不得製作或偽造證件、票券、有價證券或官方文件，也不得製作猥褻、暴力或騷擾他人的內容。</li>
+        <li><b>尺寸以實際列印為準。</b>我們盡力讓輸出符合標示尺寸，但不同門市、機台和紙材可能有誤差，建議先試印一張。</li>
+        <li><b>素材請自行備份。</b>素材庫存在您的裝置上，清除瀏覽器資料或更換裝置可能會消失。</li>
+      </ul>
+      <p class="hint">完整內容請見<a href="terms.html" target="_blank" rel="noopener">服務條款</a>與<a href="privacy.html" target="_blank" rel="noopener">隱私權政策</a>。</p>
+      <label class="switch gate-check"><input type="checkbox" id="gateCheck"> 我已閱讀並同意遵守《服務條款》與《隱私權政策》</label>
+      <div class="acts">
+        <button class="btn pink" id="gateOk" disabled>同意並開始使用</button>
+        <button class="btn small" id="gateNo" style="box-shadow:none;border-color:var(--line)">不同意</button>
+      </div>
+    </div>
+    <div id="gateDenied" hidden>
+      <h3>需要同意使用條款才能使用</h3>
+      <p class="hint">您需要同意《服務條款》與《隱私權政策》才能使用咔嚓印印。如果對條款有疑問，歡迎透過<a href="contact.html" target="_blank" rel="noopener">聯絡我們</a>詢問。</p>
+      <div class="acts"><button class="btn pink" id="gateBack">回到使用條款</button></div>
     </div>
   </div>
 </div>
@@ -2302,6 +2364,7 @@ function igSetup(){
   $('#igShare').hidden=!canShare;
   igShapeHint();
 }
+window.addEventListener('resize',()=>{if(!$('#igTool').hidden) igRender();});
 function igShapeHint(){$('#igShapeHint').textContent=IG_SHAPES[IG.shape].hint;}
 function igOpen(){
   const box=$('#igRecent');box.innerHTML='';
@@ -2352,7 +2415,7 @@ function sharpen(ctx,w,h,amount,radius){
 function igRender(){
   igQuality();
   const d=igDims(), st=$('#igStage'), dpr=window.devicePixelRatio||1;
-  const maxW=Math.max(200,st.clientWidth||480), maxH=Math.max(220,window.innerHeight*0.5);
+  const maxW=Math.max(200,st.clientWidth||480), maxH=Math.max(200,(window.visualViewport?window.visualViewport.height:window.innerHeight)*0.45);
   const k=Math.min(maxW/d.W,maxH/d.H);IG.k=k;
   const cw=Math.round(d.W*k), ch=Math.round(d.H*k);
   IG.cv.style.width=cw+'px';IG.cv.style.height=ch+'px';IG.cv.width=Math.round(cw*dpr);IG.cv.height=Math.round(ch*dpr);
@@ -2563,6 +2626,25 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!framed){
 /* ---------- misc ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800);}
 let rz;window.addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(render);});
+/* ---------- terms gate ---------- */
+// 條款有重大修改時，把版本號改掉，所有人下次進站都要重新同意
+const TERMS_VERSION='2026-12-19';
+(function termsGate(){
+  const gate=$('#termsGate'), blocked=[$('.top'),$('.app'),$('#mnav')];
+  let ok=false;try{ok=localStorage.getItem('kacha-terms')===TERMS_VERSION;}catch(_){}
+  const lock=on=>blocked.forEach(el=>{if(el){el.inert=on;if(on) el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');}});
+  if(ok){gate.hidden=true;return;}
+  lock(true);
+  $('#gateCheck').addEventListener('change',e=>{$('#gateOk').disabled=!e.target.checked;});
+  $('#gateOk').addEventListener('click',()=>{
+    if(!$('#gateCheck').checked) return;
+    try{localStorage.setItem('kacha-terms',TERMS_VERSION);localStorage.setItem('kacha-terms-at',new Date().toISOString());}catch(_){}
+    gate.hidden=true;lock(false);
+  });
+  $('#gateNo').addEventListener('click',()=>{$('#gateMain').hidden=true;$('#gateDenied').hidden=false;});
+  $('#gateBack').addEventListener('click',()=>{$('#gateDenied').hidden=true;$('#gateMain').hidden=false;});
+})();
+
 buildTemplates();buildPats();buildAdj();edSetup();cuSetup();igSetup();loadCal();setTpl('photocard');renderMixList();updateGuide();setPaperDefault();renderPinHistory();updateSendMode();loadLibrary();loadProviders();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(render);
 })();
