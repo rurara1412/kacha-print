@@ -17,7 +17,7 @@
 <meta name="claude:search" content="照片排版工具，把照片排成韓系小卡、人生四格、拍立得、證件照和明信片，依實際尺寸輸出給便利商店相片機列印。可以加底圖、外框、貼紙和去背，也能把一張圖切成 IG 個人頁 3、6、9 宮格貼文。白底粉彩的可愛風格，類似拍貼機與小卡排版網站。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
@@ -35,7 +35,7 @@
   --lilac:#c9b6ff;
   --seven:#1fa35c;
   --fami:#1e8fd8;
-  --font:"Zen Maru Gothic","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  --font:"Huninn","jf-openhuninn","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
@@ -43,19 +43,39 @@
 *,*::before,*::after{box-sizing:inherit}
 [hidden]{display:none!important}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:500;line-height:1.6;-webkit-font-smoothing:antialiased}
-button,input,select{font-family:inherit;color:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea,option,optgroup{font-family:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
 
 /* header */
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(14px,3vw,32px);border-bottom:2px dashed var(--line)}
-.brand{display:flex;align-items:center;gap:12px}
+.top{display:flex;align-items:center;gap:16px;padding:14px clamp(14px,3vw,32px);border-bottom:2px dashed var(--line)}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto}
 .brand svg{flex:none}
 .brand h1{margin:0;font-size:1.45rem;font-weight:900;letter-spacing:.04em;line-height:1.1}
 .brand p{margin:2px 0 0;font-size:.82rem;color:var(--ink-soft)}
-.top-note{font-size:.8rem;color:var(--ink-soft);text-align:right;max-width:280px}
+.top-note{font-size:.8rem;color:var(--ink-soft);text-align:right;max-width:360px;line-height:1.5}
 
 /* layout */
+@media (min-width:861px){
+  html,body{height:100%}
+  body{display:flex;flex-direction:column;overflow:hidden}
+  .top{flex:none}
+  .app{flex:1;min-height:0!important}
+  .panel{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .stage{position:relative!important;top:auto!important;height:auto!important;min-height:0;align-self:stretch!important}
+}
+@media (min-width:861px) and (max-width:1100px){
+  .app{grid-template-columns:minmax(0,320px) minmax(0,1fr)!important}
+  .top-note{display:none}
+  .stores{grid-template-columns:1fr!important}
+}
+@media (min-width:1600px){
+  .app{grid-template-columns:minmax(0,460px) minmax(0,1fr)!important}
+}
+@media (min-width:861px) and (max-height:620px){
+  .top{padding-top:8px;padding-bottom:8px}
+  .brand p,.top-note{display:none}
+}
 .app{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:0;min-height:calc(100vh - 80px)}
 .panel,.stage{min-width:0}
 .panel{padding:18px clamp(14px,2.4vw,26px) 60px;border-right:2px dashed var(--line)}
@@ -244,7 +264,7 @@ details.calib p{font-size:.82rem;margin:6px 0}
   background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Crect width='6' height='6' fill='%23f3eef6'/%3E%3Crect x='6' y='6' width='6' height='6' fill='%23f3eef6'/%3E%3C/svg%3E")}
 .li img,.li canvas{width:100%;height:100%;object-fit:contain;display:block;border-radius:9px}
 .li[aria-pressed="true"]{border-color:var(--ink);box-shadow:2px 2px 0 var(--ink)}
-.li .ib{position:absolute;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.95);border:1.5px solid var(--ink);font-size:11px;line-height:16px;text-align:center;padding:0;cursor:pointer}
+.li .ib{display:grid;place-items:center;position:absolute;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.95);border:1.5px solid var(--ink);font-size:11px;line-height:16px;text-align:center;padding:0;cursor:pointer}
 .li .ib.del{top:-6px;right:-6px}
 .li .ib.shr{bottom:-6px;right:-6px}
 .libcount{color:var(--ink-soft);font-weight:500}
@@ -767,7 +787,7 @@ details.calib p{font-size:.82rem;margin:6px 0}
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const IN=25.4, DPI=300, RU=24;
-const FONT='"Zen Maru Gothic","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
+const FONT='"Huninn","jf-openhuninn","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
 const PRINT_API='api/print-upload';
 const LIB_LIMIT=0; // 每種素材在這台裝置最多存幾個；0 = 不限制（之後要做免費版上限時改成 5）
 
@@ -1440,7 +1460,7 @@ function renderMixList(){
     const t=TPL[e.tpl], row=document.createElement('div');row.className='mixrow';
     row.innerHTML=`<div class="nm">${t.group}・${t.name}<small>${t.size}</small></div>
       <div class="qty"><button aria-label="減少">−</button><span>${e.qty}</span><button aria-label="增加">＋</button></div>
-      <button class="del" aria-label="移除 ${t.name}">✕</button>`;
+      <button class="del" aria-label="移除 ${t.name}">×</button>`;
     const [minus,plus]=row.querySelectorAll('.qty button');
     minus.addEventListener('click',()=>addMix(e.tpl,-1));
     plus.addEventListener('click',()=>addMix(e.tpl,1));
@@ -1467,7 +1487,7 @@ SWATCHES.forEach(c=>{
   b.addEventListener('click',()=>{S.frame=c;$$('.sw').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render();});
   $('#swatches').appendChild(b);
 });
-$('#caption').addEventListener('input',e=>{S.caption=e.target.value;schedule();});
+$('#caption').addEventListener('input',e=>{S.caption=e.target.value;schedule();fontsFor(S.caption).then(schedule);});
 $('#date').addEventListener('change',e=>{S.date=e.target.checked;render();});
 $('#radius').addEventListener('input',e=>{S.radius=+e.target.value;schedule();});
 $('#inset').addEventListener('input',e=>{S.inset=+e.target.value;schedule();});
@@ -1559,6 +1579,7 @@ $('#frameFile').addEventListener('change',async e=>{
   if(rec) applyAsset(rec);
 });
 $('#frameTpl').addEventListener('click',async()=>{
+  await fontsFor('照片區保持透明文字區');
   const id=S.frameTarget, d=id&&frameDef(id);if(!d) return;
   const k=DPI/IN, c=document.createElement('canvas');c.width=Math.round(d.w/IN*DPI);c.height=Math.round(d.h/IN*DPI);
   const ctx=c.getContext('2d'), fake={tpl:id,def:d};
@@ -1671,10 +1692,10 @@ function makePdf(L,drawFn,title){
   return {blob:pdf.output('blob'),thumb:thumbOf(c)};
 }
 const sheetDraw=L=>(ctx,k)=>drawSheet(ctx,k,L,{preview:false,full:true});
-$('#dlPdf').addEventListener('click',async()=>{const L=checkReady();if(!L)return;
+$('#dlPdf').addEventListener('click',async()=>{const L=checkReady();if(!L)return;await fontsFor(S.caption+todayStr());
   const r=makePdf(L,sheetDraw(L),fileBase());if(!r){toast('PDF 元件載入失敗，請改用 JPG');return;}
   await saveFile(r.blob,fileBase()+'.pdf',r.thumb);});
-$('#dlJpg').addEventListener('click',async()=>{const L=checkReady();if(!L)return;
+$('#dlJpg').addEventListener('click',async()=>{const L=checkReady();if(!L)return;await fontsFor(S.caption+todayStr());
   const c=exportCanvas(sheetDraw(L),L);await saveFile(await jpegWithDpi(c),fileBase()+'.jpg',thumbOf(c));});
 
 function drawCalib(ctx,k,L){
@@ -1710,6 +1731,7 @@ function drawCalib(ctx,k,L){
 }
 function calibSheet(){const {w,h}=paperDims();return {W:Math.min(w,h),H:Math.max(w,h),items:[]};}
 $('#dlCalib').addEventListener('click',async()=>{
+  await fontsFor(CALIB_TEXT);
   const L=calibSheet(), name=`kacha_校正卡_${fmt(L.W)}x${fmt(L.H)}mm`;
   S.noCal=true;
   const fn=(ctx,k)=>drawCalib(ctx,k,L);
@@ -1883,6 +1905,7 @@ $('#pinCopy').addEventListener('click',async()=>{
   try{await navigator.clipboard.writeText($('#pin').textContent);toast('已複製列印碼');}catch(_){toast('無法複製，請手動記下');}
 });
 $('#sendGo').addEventListener('click',async()=>{
+  await fontsFor(S.caption+todayStr());
   const btn=$('#sendGo');btn.disabled=true;const label=btn.textContent;btn.textContent='產生檔案中…';
   try{
     const file=await buildPrintFile();if(!file) return;
@@ -1991,11 +2014,11 @@ function renderLibs(){
       b.title=a.name;b.setAttribute('aria-label',a.name);
       if(a.builtin) b.appendChild(a.thumb());else b.insertAdjacentHTML('beforeend',`<img src="${a.url}" alt="">`);
       if(!a.builtin){
-        b.insertAdjacentHTML('beforeend','<button class="ib del" title="刪除" aria-label="刪除">×</button><button class="ib shr" title="分享／下載" aria-label="分享">↗</button>');
+        b.insertAdjacentHTML('beforeend','<button class="ib del" title="刪除" aria-label="刪除">×</button><button class="ib shr" title="分享／下載" aria-label="分享"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></button>');
         b.querySelector('.del').addEventListener('click',e=>{e.stopPropagation();deleteAsset(a.id);});
         b.querySelector('.shr').addEventListener('click',e=>{e.stopPropagation();shareAsset(a);});
         if(a.type!=='bg'){
-          b.insertAdjacentHTML('beforeend','<button class="ib cut" title="去背" aria-label="去背">✂</button>');
+          b.insertAdjacentHTML('beforeend','<button class="ib cut" title="去背" aria-label="去背"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9"/><path d="M14.5 14.5L20 20"/><path d="M8.1 8.1L12 12"/></svg></button>');
           b.querySelector('.cut').addEventListener('click',async e=>{
             e.stopPropagation();
             const r=await askCutout(a.blob,a.type,a.name,{edit:true});
@@ -2626,6 +2649,15 @@ if('serviceWorker' in navigator&&location.protocol==='https:'&&!framed){
 /* ---------- misc ---------- */
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800);}
 let rz;window.addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(render);});
+// 預覽區大小改變（拉動視窗、旋轉螢幕、側邊欄開合）時自動重畫
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(render);});ro.observe(wrap);}
+// 網頁字型是分批下載的，畫到 canvas 前先確保要用到的字已經載入
+function fontsFor(text){
+  if(!document.fonts||!document.fonts.load) return Promise.resolve();
+  const t=(text||'')+'0123456789咔嚓印印';
+  return Promise.all([document.fonts.load(`400 16px "Huninn"`,t),document.fonts.load(`700 16px "Huninn"`,t)]).catch(()=>{});
+}
+const CALIB_TEXT='咔嚓印印 尺寸校正卡短邊尺長邊尺應為參考框粉紅虛線距紙邊正方形這條線';
 /* ---------- terms gate ---------- */
 // 條款有重大修改時，把版本號改掉，所有人下次進站都要重新同意
 const TERMS_VERSION='2026-12-19';
@@ -2647,6 +2679,7 @@ const TERMS_VERSION='2026-12-19';
 
 buildTemplates();buildPats();buildAdj();edSetup();cuSetup();igSetup();loadCal();setTpl('photocard');renderMixList();updateGuide();setPaperDefault();renderPinHistory();updateSendMode();loadLibrary();loadProviders();
 if(document.fonts&&document.fonts.ready) document.fonts.ready.then(render);
+fontsFor('+').then(render);
 })();
 </script>
 </body>
