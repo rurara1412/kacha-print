@@ -291,12 +291,12 @@ details.calib p{font-size:.82rem;margin:6px 0}
 .li .ib.cut{bottom:-6px;left:-6px}
 .q b{font-weight:900}.q.good b{color:#1f9d6b}.q.mid b{color:#c98a00}.q.bad b{color:#d4456f}
 .top-acts{display:flex;gap:8px;align-items:center;flex:none}
-.ig-bg{align-items:center;padding:12px}
-.igsheet{display:flex;flex-direction:column;width:min(560px,100%);max-height:calc(100dvh - 24px);background:#fff;border:2px solid var(--ink);border-radius:24px;overflow:hidden;text-align:left}
-.ig-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 10px;border-bottom:1.5px solid var(--line)}
+.ig-bg{align-items:stretch;padding:0;background:var(--paper)}
+.igsheet{display:flex;flex-direction:column;width:100%;height:100vh;height:100dvh;max-height:none;background:var(--paper);border:0;border-radius:0;overflow:hidden;text-align:left;padding-top:env(safe-area-inset-top,0px)}
+.ig-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px clamp(14px,3vw,32px);border-bottom:2px dashed var(--line)}
 .ig-head h3{margin:0;font-size:1.1rem;font-weight:900}
-.ig-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 16px 16px}
-.ig-foot{flex:none;display:flex;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--line);background:#fff}
+.ig-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px max(16px,calc((100% - 640px) / 2)) 16px}
+.ig-foot{flex:none;display:flex;gap:10px;padding:10px max(16px,calc((100% - 640px) / 2)) calc(10px + env(safe-area-inset-bottom,0px));border-top:1.5px solid var(--line);background:#fff}
 .ig-foot .btn{flex:1;min-height:44px}
 .ig-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
 .ig-recent{margin:0;flex:1;min-width:0;flex-wrap:nowrap;overflow-x:auto}
@@ -316,7 +316,9 @@ details.calib p{font-size:.82rem;margin:6px 0}
 .iglabel small{font-weight:500;color:var(--ink-soft);font-size:.75rem;margin-left:4px}
 .ig-stage{position:relative;margin-top:6px;border-radius:12px;overflow:hidden;background:#f5f1f8;display:flex;justify-content:center;align-items:center;min-height:180px}
 .ig-stage canvas{display:block;touch-action:none;cursor:grab}
-.ig-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--ink-soft);font-size:.9rem;pointer-events:none}
+.ig-empty{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#igEmpty{color:var(--ink);font-size:.9rem;font-weight:700}
+#igEmpty span{background:#fff;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;box-shadow:2px 2px 0 var(--line)}
 .igtiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
 .igtiles button{position:relative;border:2px solid var(--line);border-radius:10px;padding:0;background:#fff;cursor:pointer;overflow:hidden}
 .igtiles img{display:block;width:100%;height:auto}
@@ -341,8 +343,8 @@ details.calib p{font-size:.82rem;margin:6px 0}
 .tb{display:inline-flex;align-items:center;gap:5px;border:2px solid var(--ink);background:#fff;border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:700;cursor:pointer;min-height:32px}
 .tb:hover:not(:disabled){background:var(--butter-soft)}
 .tb:disabled{opacity:.35;cursor:not-allowed}
-.tb[aria-expanded="true"]{background:var(--ink);color:#fff}
-.histpop{position:absolute;top:calc(100% + 6px);left:0;z-index:15;width:min(340px,calc(100vw - 24px));max-height:min(60vh,420px);overflow-y:auto;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--line);padding:10px}
+.tb[aria-expanded="true"]{background:var(--ink)!important;color:#fff}
+.histpop{position:absolute;top:56px;left:8px;z-index:15;width:min(340px,calc(100vw - 24px));max-height:min(60vh,420px);overflow-y:auto;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--line);padding:10px}
 .hp-head{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
 .hp-head small{color:var(--ink-soft);font-size:.74rem}
 .histpop ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
@@ -364,6 +366,67 @@ details.calib p{font-size:.82rem;margin:6px 0}
 .ly .lb[aria-pressed="true"]{color:#d4456f}
 #stText{width:100%;border:2px solid var(--line);border-radius:10px;padding:7px 10px;font-size:16px;resize:vertical;min-height:44px}
 @media (max-width:860px){.tb span{display:none}.tb{padding:4px 9px}.toolbar{margin-bottom:4px}}
+.stage-top{display:flex;flex-direction:column;flex:none}
+@media (max-width:860px){
+  html{font-size:14px}
+  .top{padding:5px 10px;gap:8px}
+  .brand{gap:6px}
+  .brand svg{width:26px;height:26px}
+  .brand h1{font-size:1rem}
+  .top .btn.small{padding:3px 9px;font-size:.74rem;min-height:0;box-shadow:1.5px 1.5px 0 var(--ink);border-width:1.5px}
+  .top-acts{gap:6px}
+  .stage{flex:0 0 63%!important;padding:4px 6px 2px!important}
+  .stage-top{flex-direction:row;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:2px;padding-bottom:2px}
+  .stage-top::-webkit-scrollbar{display:none}
+  .toolbar{flex:none;flex-wrap:nowrap;gap:4px;margin:0}
+  .tb{min-height:26px;padding:2px 7px;border-width:1.5px}
+  .tb svg{width:14px;height:14px}
+  .stage .stage-bar{flex:none;margin:0;overflow:visible}
+  .stage .tag{font-size:.68rem;padding:1px 8px;border-width:1.5px}
+  .mnav button{padding:4px 0 3px;font-size:.66rem;gap:1px}
+  .mnav .ico{width:34px;height:24px}
+  .mnav button svg{width:19px;height:19px}
+  .panel{padding:2px 12px 16px}
+  .step{padding:8px 0 10px}
+  .step-h{font-size:.95rem;margin-bottom:8px;gap:8px}
+  .num{width:22px;height:22px;font-size:.72rem;border-width:1.5px}
+  .stores{gap:8px}
+  .store{padding:8px 10px 7px;border-radius:12px;box-shadow:2px 2px 0 var(--line)}
+  .store i{margin-bottom:5px;height:4px}
+  .tgroup{margin-top:6px}
+  .tgroup h3{font-size:.74rem;margin-bottom:4px}
+  .tgrid{grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:6px}
+  .tpl{padding:5px 3px 4px;border-radius:11px;border-width:1.5px}
+  .tpl canvas{width:40px;height:40px;margin-bottom:2px}
+  .tpl b{font-size:.72rem}
+  .tpl small{font-size:.6rem}
+  .seg.wide button{padding:5px 6px;font-size:.8rem}
+  .btn{padding:6px 12px;font-size:.85rem}
+  .btn.small{padding:4px 10px;font-size:.78rem}
+  .next{padding:7px;margin-top:10px}
+  .drop{padding:12px;border-radius:14px}
+  .thumb{width:56px;height:56px}
+  .hint{font-size:.74rem}
+  .slotbox{padding:10px;border-radius:14px}
+  .fx canvas{width:46px;height:46px}
+  .fx{min-width:54px;font-size:.68rem}
+  .li{width:54px;height:54px}
+  .sw{width:30px;height:30px}
+  .ly canvas{width:30px;height:30px}
+  .ly .lb{width:26px;height:26px}
+  .guide{font-size:.78rem;padding:10px 12px}
+  .ig-head{padding:8px 12px 6px}
+  .ig-head h3{font-size:1rem}
+  .ig-body{padding:8px 12px 12px}
+  .ig-foot{padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
+  .ig-foot .btn{min-height:40px}
+  .iglabel{margin-top:8px;font-size:.85rem}
+}
+.igsheet{position:relative}
+.ig-head .ig-tools{margin:0 auto 0 4px;flex-wrap:nowrap}
+#igHistPop{top:60px;left:12px}
+@media (max-width:860px){.ig-head .ig-tools{margin-left:2px}.ig-head{gap:6px}.ig-head h3{font-size:.95rem;white-space:nowrap}.ig-head .btn{white-space:nowrap;padding:4px 10px;font-size:.78rem;min-height:0;box-shadow:1.5px 1.5px 0 var(--ink)}}
+.ig-head .btn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -654,17 +717,19 @@ details.calib p{font-size:.82rem;margin:6px 0}
   </aside>
 
   <section class="stage" aria-label="預覽">
+    <div class="stage-top">
     <div class="toolbar">
       <button class="tb" id="undoBtn" title="上一步（Ctrl+Z）" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>上一步</span></button>
       <button class="tb" id="redoBtn" title="下一步（Ctrl+Shift+Z）" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>下一步</span></button>
       <button class="tb" id="histBtn" aria-expanded="false" aria-controls="histPop"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>歷史紀錄</span></button>
       <button class="tb" id="layerBtn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><span>圖層</span></button>
-      <div class="histpop" id="histPop" hidden>
+    </div>
+    <div class="stage-bar" id="stageBar"></div>
+    </div>
+    <div class="histpop" id="histPop" hidden>
         <div class="hp-head"><b>歷史紀錄</b><small>點任一步就會回到那時候，最多保留 60 步</small></div>
         <ol id="histList"></ol>
       </div>
-    </div>
-    <div class="stage-bar" id="stageBar"></div>
     <div class="canvas-wrap" id="wrap"><canvas id="preview"></canvas></div>
     <div class="stage-foot" id="stageFoot">尺規單位為公釐（mm）。輸出為 300 dpi 實際尺寸。</div>
   </section>
@@ -749,7 +814,16 @@ details.calib p{font-size:.82rem;margin:6px 0}
   <div class="igsheet" role="dialog" aria-modal="true" aria-labelledby="igTitle">
     <div class="ig-head">
       <h3 id="igTitle">IG 宮格切圖</h3>
-      <button class="btn small" id="igClose">關閉</button>
+      <div class="toolbar ig-tools">
+        <button class="tb" id="igUndo" title="上一步（Ctrl+Z）" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>上一步</span></button>
+        <button class="tb" id="igRedo" title="下一步（Ctrl+Shift+Z）" disabled><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg><span>下一步</span></button>
+        <button class="tb" id="igHistBtn" aria-expanded="false" aria-controls="igHistPop"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>歷史紀錄</span></button>
+      </div>
+      <button class="btn small butter" id="igClose" title="回到咔嚓印印" aria-label="回到咔嚓印印">咔嚓印印</button>
+    </div>
+    <div class="histpop" id="igHistPop" hidden>
+      <div class="hp-head"><b>歷史紀錄</b><small>點任一步就會回到那時候，最多保留 60 步</small></div>
+      <ol id="igHistList"></ol>
     </div>
     <div class="ig-body">
       <p class="hint" style="margin-top:0">把一張圖切成 3／6／9 張貼文，依序發文後會在 IG 個人頁拼回完整的一張圖。圖片只在您的手機上處理。</p>
@@ -778,7 +852,7 @@ details.calib p{font-size:.82rem;margin:6px 0}
       <div class="iglabel">調整位置 <small>拖曳移動，雙指或滾輪縮放</small></div>
       <div class="ig-stage" id="igStage">
         <canvas id="igCanvas"></canvas>
-        <div class="ig-empty" id="igEmpty">先選一張圖</div>
+        <div class="ig-empty" id="igEmpty"><span>點這裡選一張圖</span></div>
       </div>
       <p class="hint q" id="igQ"></p>
       <div class="ig-zoom">
@@ -790,6 +864,8 @@ details.calib p{font-size:.82rem;margin:6px 0}
         <button class="btn small" id="igFit">完整放入</button>
         <label class="ig-color">空白處 <input type="color" id="igBg" value="#ffffff" aria-label="空白處顏色"></label>
       </div>
+      <div class="iglabel">濾鏡</div>
+      <div class="fxlist" id="igFxList" role="group" aria-label="濾鏡"></div>
       <div class="ig-row ig-checks">
         <label class="switch"><input type="checkbox" id="igNums" checked> 顯示發文順序</label>
         <label class="switch"><input type="checkbox" id="igSharp" checked> 放大時自動銳化</label>
@@ -845,7 +921,7 @@ details.calib p{font-size:.82rem;margin:6px 0}
 (()=>{
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
-const IN=25.4, DPI=300, RU=24;
+const IN=25.4, DPI=300;let RU=24;
 const FONT='"Huninn","jf-openhuninn","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
 const PRINT_API='api/print-upload';
 const LIB_LIMIT=0; // 每種素材在這台裝置最多存幾個；0 = 不限制（之後要做免費版上限時改成 5）
@@ -1111,10 +1187,11 @@ function applyFx(src,f,max){
   return c;
 }
 // 依照片快取濾鏡結果：預覽用小圖，輸出用大圖（最長邊 3000px，4×6 滿版只需要 1800px）
-function fxImage(p,f,full){
+function fxImage(p,f,full,max){
   if(!f||f==='none') return full?p.img:p.prev;
-  p.fx=p.fx||{};const k=f+(full?':f':':p');
-  if(!p.fx[k]) p.fx[k]=applyFx(full?p.img:p.prev,f,full?3000:1400);
+  max=max||(full?3000:1400);
+  p.fx=p.fx||{};const k=f+(full?':f':':p')+max;
+  if(!p.fx[k]) p.fx[k]=applyFx(full?p.img:p.prev,f,max);
   return p.fx[k];
 }
 function fxThumb(p,f){
@@ -1264,6 +1341,7 @@ function drawSheet(ctx,k,L,opt){
 const cv=$('#preview'), wrap=$('#wrap');
 const view={s:1,L:null};
 function render(){
+  RU=window.matchMedia('(max-width:860px)').matches?16:24;
   const L=layout(); view.L=L;
   if(S.sel&&!L.items[S.sel.n]) S.sel=null;
   const r=wrap.getBoundingClientRect();
@@ -1288,7 +1366,7 @@ function render(){
 }
 function drawRulers(ctx,L,s){
   ctx.save();ctx.fillStyle='#ffffff';ctx.fillRect(RU,0,L.W*s,RU-4);ctx.fillRect(0,RU,RU-4,L.H*s);
-  ctx.strokeStyle='#b8aec4';ctx.fillStyle='#8a7f96';ctx.font=`9px ${FONT}`;ctx.lineWidth=1;
+  ctx.strokeStyle='#b8aec4';ctx.fillStyle='#8a7f96';ctx.font=`${RU<20?8:9}px ${FONT}`;ctx.lineWidth=1;
   const step=s>=3?1:(s>=1.2?2:5), lab=s<2.2?20:10;
   for(let mm=0;mm<=L.W+0.01;mm+=step){
     const x=RU+mm*s+.5, len=mm%10===0?9:(mm%5===0?6:3);
@@ -2616,14 +2694,15 @@ const IG_SHAPES={
   '45':{tw:1080,th:1350,cw:1012.5,ch:1350,hint:'1080×1350 px。動態牆顯示比較大，但個人頁只顯示中間 3:4，左右各會被裁掉約 34px（已自動補上，拼接處不會斷掉）。'},
   '11':{tw:1080,th:1080,cw:1080,ch:1080,hint:'1080×1080 px 正方形。這是舊版格子，現在的個人頁會裁掉左右，拼起來會對不齊，不建議使用。'}
 };
-const IG={img:null,src:null,rows:3,shape:'34',s:1,ox:0,oy:0,bg:'#ffffff',nums:true,cv:null,ctx:null,k:1,
+const IG={img:null,src:null,photo:null,fx:'none',rows:3,shape:'34',s:1,ox:0,oy:0,bg:'#ffffff',nums:true,cv:null,ctx:null,k:1,
   pts:new Map(),drag:null,pinch:null,raf:0,tiles:[]};
 function igDims(){const sh=IG_SHAPES[IG.shape];return {...sh,pad:(sh.tw-sh.cw)/2,W:3*sh.cw,H:IG.rows*sh.ch,n:3*IG.rows};}
 function igCover(d){return Math.max((d.W+2*d.pad)/IG.img.naturalWidth,d.H/IG.img.naturalHeight);}
 function igDrawImage(ctx,d){
   const sc=igCover(d)*IG.s, w=IG.img.naturalWidth*sc, h=IG.img.naturalHeight*sc;
   ctx.imageSmoothingQuality='high';
-  ctx.drawImage(IG.img,d.W/2+IG.ox-w/2,d.H/2+IG.oy-h/2,w,h);
+  const src=IG.photo?fxImage(IG.photo,IG.fx,!!IG.exporting,IG.exporting?3600:1400):IG.img;
+  ctx.drawImage(src,d.W/2+IG.ox-w/2,d.H/2+IG.oy-h/2,w,h);
 }
 function igOrder(r,c){return 3*IG.rows-(r*3+c);} // 1 = 右下角，最先發
 function igSetup(){
@@ -2677,15 +2756,103 @@ function igOpen(){
   const box=$('#igRecent');box.innerHTML='';
   S.photos.slice(-8).reverse().forEach(p=>{
     const b=document.createElement('button');b.className='thumb';b.title='用這張照片';
-    b.innerHTML=`<img src="${p.url}" alt="">`;b.addEventListener('click',()=>igUse(p.img,p.url));box.appendChild(b);
+    b.innerHTML=`<img src="${p.url}" alt="">`;b.addEventListener('click',()=>igUse(p.img,p.url,p));box.appendChild(b);
   });
-  $('#igTool').hidden=false;requestAnimationFrame(igRender);
+  $('#igTool').hidden=false;renderIgFx();requestAnimationFrame(()=>{igRender();if(!IGH.list.length) igCheck();});
 }
 async function igLoad(file){
   const r=await blobToImage(file);if(!r){toast('圖片讀不到，iPhone 的 HEIC 請先轉成 JPG');return;}
   igUse(r.img,r.url);
 }
-function igUse(img,url){IG.img=img;IG.src=url;igReset();}
+function igUse(img,url,photo){
+  // 用和排版頁同一套照片物件，濾鏡結果可以共用快取
+  IG.photo=photo||IG.photos.find(p=>p.url===url)||(()=>{const p={id:'ig'+(IG.photos.length+1),img,url,prev:fxCanvas(img,1400),w:img.naturalWidth,h:img.naturalHeight};IG.photos.push(p);return p;})();
+  IG.img=img;IG.src=url;IG.fx='none';igReset();renderIgFx();
+}
+IG.photos=[];
+function renderIgFx(){
+  const box=$('#igFxList');
+  if(!IG.photo){box.innerHTML='<p class="hint" style="margin:0">先選一張圖。</p>';box.dataset.pid='';return;}
+  if(box.dataset.pid!==IG.photo.url){
+    box.dataset.pid=IG.photo.url;box.innerHTML='';
+    FILTERS.forEach(f=>{
+      const b=document.createElement('button');b.className='fx';b.dataset.fx=f.id;
+      const t=fxThumb(IG.photo,f.id), c=document.createElement('canvas');c.width=c.height=108;
+      const cx=c.getContext('2d'), sc=Math.max(108/t.width,108/t.height);
+      cx.drawImage(t,(108-t.width*sc)/2,(108-t.height*sc)/2,t.width*sc,t.height*sc);
+      b.appendChild(c);b.insertAdjacentHTML('beforeend',`<span>${f.name}</span>`);
+      b.addEventListener('click',()=>{IG.fx=f.id;renderIgFx();igRender();igInvalidate();});
+      box.appendChild(b);
+    });
+  }
+  $$('#igFxList .fx').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.fx===IG.fx)));
+}
+
+/* ---------- IG 宮格的上一步／下一步／歷史紀錄（和排版頁分開記） ---------- */
+const IGH={list:[],i:-1,max:60,timer:0,restoring:false};
+const IG_KEYS=['rows','shape','s','ox','oy','bg','fx','nums'];
+function igSnap(){const o={src:IG.src};IG_KEYS.forEach(k=>o[k]=k==='s'||k==='ox'||k==='oy'?Math.round(IG[k]*1000)/1000:IG[k]);return JSON.stringify(o);}
+function igLabel(a,b){
+  if(!a) return '開始';
+  const A=JSON.parse(a),B=JSON.parse(b),ch=k=>A[k]!==B[k];
+  if(ch('src')) return '選擇圖片';
+  if(ch('rows')) return '宮格數量';
+  if(ch('shape')) return '每張比例';
+  if(ch('fx')) return '套用濾鏡';
+  if(ch('s')) return '縮放';
+  if(ch('ox')||ch('oy')) return '調整位置';
+  if(ch('bg')) return '空白處顏色';
+  if(ch('nums')) return '顯示發文順序';
+  return '調整';
+}
+function igHistSchedule(){if(IGH.restoring) return;clearTimeout(IGH.timer);IGH.timer=setTimeout(igCheck,400);}
+function igCheck(){
+  if(IGH.restoring||$('#igTool').hidden) return;
+  if(IG.pts.size||IG.drag||IG.pinch){igHistSchedule();return;}
+  const snap=igSnap(), cur=IGH.list[IGH.i];
+  if(cur&&cur.s===snap) return;
+  IGH.list=IGH.list.slice(0,IGH.i+1);
+  IGH.list.push({s:snap,label:igLabel(cur&&cur.s,snap),t:new Date()});
+  if(IGH.list.length>IGH.max) IGH.list.shift();
+  IGH.i=IGH.list.length-1;igHistUI();
+}
+function igGo(i){
+  if(i<0||i>=IGH.list.length||i===IGH.i) return;
+  clearTimeout(IGH.timer);IGH.restoring=true;
+  const o=JSON.parse(IGH.list[i].s);
+  if(o.src!==IG.src){
+    const p=IG.photos.find(x=>x.url===o.src)||S.photos.find(x=>x.url===o.src);
+    if(p){IG.photo=p;IG.img=p.img;IG.src=p.url;}else if(!o.src){IG.photo=null;IG.img=null;IG.src=null;}
+  }
+  IG_KEYS.forEach(k=>IG[k]=o[k]);IGH.i=i;
+  $$('#igRows button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===IG.rows)));
+  $$('#igShape button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===IG.shape)));
+  $('#igZoom').value=IG.s;$('#igBg').value=IG.bg;$('#igNums').checked=IG.nums;
+  igShapeHint();renderIgFx();igRender();igInvalidate();
+  IGH.restoring=false;igHistUI();
+}
+function igHistUI(){
+  $('#igUndo').disabled=IGH.i<=0;$('#igRedo').disabled=IGH.i>=IGH.list.length-1;
+  $('#igUndo').title=IGH.i>0?`上一步：復原「${IGH.list[IGH.i].label}」（Ctrl+Z）`:'沒有可以復原的步驟';
+  $('#igRedo').title=IGH.i<IGH.list.length-1?`下一步：重做「${IGH.list[IGH.i+1].label}」（Ctrl+Shift+Z）`:'沒有可以重做的步驟';
+  if($('#igHistPop').hidden) return;
+  const ol=$('#igHistList');ol.innerHTML='';
+  IGH.list.map((h,i)=>({h,i})).reverse().forEach(({h,i})=>{
+    const li=document.createElement('li');li.className=i===IGH.i?'cur':i>IGH.i?'future':'';
+    const b=document.createElement('button'), n=document.createElement('span'), t=document.createElement('small');
+    n.textContent=`${i+1}. ${h.label}`;t.textContent=fmtT(h.t);b.append(n,t);b.addEventListener('click',()=>igGo(i));
+    li.appendChild(b);ol.appendChild(li);
+  });
+}
+$('#igUndo').addEventListener('click',()=>{igCheck();igGo(IGH.i-1);});
+$('#igRedo').addEventListener('click',()=>igGo(IGH.i+1));
+$('#igHistBtn').addEventListener('click',e=>{
+  e.stopPropagation();igCheck();const pop=$('#igHistPop'),open=pop.hidden;
+  pop.hidden=!open;$('#igHistBtn').setAttribute('aria-expanded',String(open));
+  if(open){const br=$('#igHistBtn').getBoundingClientRect(), sr=$('.igsheet').getBoundingClientRect();
+    pop.style.top=(br.bottom-sr.top+6)+'px';pop.style.left=Math.max(6,Math.min(br.left-sr.left,sr.width-pop.offsetWidth-6))+'px';}
+  igHistUI();
+});
 function igReset(){IG.s=1;IG.ox=IG.oy=0;$('#igZoom').value=1;igShapeHint();igRender();igInvalidate();}
 function igInvalidate(){IG.tiles=[];$('#igTiles').innerHTML='';}
 function igSchedule(){if(!IG.raf) IG.raf=requestAnimationFrame(()=>{IG.raf=0;igRender();igInvalidate();});}
@@ -2720,9 +2887,9 @@ function sharpen(ctx,w,h,amount,radius){
   ctx.putImageData(img,0,0);
 }
 function igRender(){
-  igQuality();
+  igQuality();igHistSchedule();
   const d=igDims(), st=$('#igStage'), dpr=window.devicePixelRatio||1;
-  const maxW=Math.max(200,st.clientWidth||480), maxH=Math.max(200,(window.visualViewport?window.visualViewport.height:window.innerHeight)*0.45);
+  const maxW=Math.max(200,st.clientWidth||480), maxH=Math.max(200,(window.visualViewport?window.visualViewport.height:window.innerHeight)*(window.innerWidth<=860?0.56:0.45));
   const k=Math.min(maxW/d.W,maxH/d.H);IG.k=k;
   const cw=Math.round(d.W*k), ch=Math.round(d.H*k);
   IG.cv.style.width=cw+'px';IG.cv.style.height=ch+'px';IG.cv.width=Math.round(cw*dpr);IG.cv.height=Math.round(ch*dpr);
@@ -2734,12 +2901,13 @@ function igRender(){
   ctx.fillStyle='#ffffff';
   for(let c=1;c<3;c++) ctx.fillRect(Math.round(c*d.cw*k)-1,0,2,ch);
   for(let r=1;r<IG.rows;r++) ctx.fillRect(0,Math.round(r*d.ch*k)-1,cw,2);
-  if(IG.nums){
-    ctx.font=`900 ${Math.max(11,Math.min(18,d.cw*k*0.1))}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';
+  if(IG.nums&&IG.img){  // 還沒選圖時不畫順序數字，避免和「先選一張圖」疊在一起
+    const rad=Math.max(12,Math.min(26,Math.min(d.cw,d.ch)*k*0.15));
+    ctx.font=`700 ${Math.round(rad*0.95)}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';
     for(let r=0;r<IG.rows;r++)for(let c=0;c<3;c++){
-      const x=c*d.cw*k+16, y=r*d.ch*k+16, n=String(igOrder(r,c)).padStart(2,'0');
-      ctx.fillStyle='rgba(74,63,85,.85)';ctx.beginPath();ctx.arc(x,y,13,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle='#fff';ctx.fillText(n,x,y+1);
+      const x=(c+0.5)*d.cw*k, y=(r+0.5)*d.ch*k, n=String(igOrder(r,c)).padStart(2,'0');
+      ctx.fillStyle='rgba(74,63,85,.78)';ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#fff';ctx.fillText(n,x,y+rad*0.06);
     }
   }
 }
@@ -2751,7 +2919,7 @@ async function igMakeTiles(){
   for(let r=0;r<IG.rows;r++)for(let c=0;c<3;c++){
     const cv=document.createElement('canvas');cv.width=d.tw;cv.height=d.th;const ctx=cv.getContext('2d');
     ctx.fillStyle=IG.bg;ctx.fillRect(0,0,d.tw,d.th);
-    ctx.translate(-(c*d.cw-d.pad),-(r*d.ch));igDrawImage(ctx,d);
+    ctx.translate(-(c*d.cw-d.pad),-(r*d.ch));IG.exporting=true;try{igDrawImage(ctx,d);}finally{IG.exporting=false;}
     if(doSharp){ctx.setTransform(1,0,0,1,0,0);sharpen(ctx,d.tw,d.th,amt,rad);}
     const order=igOrder(r,c), blob=await jpegWithDpi(cv);
     out.push({order,r,c,blob,name:`${String(order).padStart(2,'0')}_r${r+1}c${c+1}.jpg`,url:URL.createObjectURL(blob)});
@@ -3024,14 +3192,20 @@ $('#undoBtn').addEventListener('click',()=>{histCheck();histGo(HIST.i-1);});
 $('#redoBtn').addEventListener('click',()=>histGo(HIST.i+1));
 $('#histBtn').addEventListener('click',e=>{
   e.stopPropagation();histCheck();const pop=$('#histPop'), open=pop.hidden;
-  pop.hidden=!open;$('#histBtn').setAttribute('aria-expanded',String(open));histUI();
+  pop.hidden=!open;$('#histBtn').setAttribute('aria-expanded',String(open));
+  if(open){const br=$('#histBtn').getBoundingClientRect(), sr=$('.stage').getBoundingClientRect();pop.style.top=(br.bottom-sr.top+6)+'px';pop.style.left=Math.max(6,Math.min(br.left-sr.left,sr.width-pop.offsetWidth-6))+'px';}
+  histUI();
 });
 // 按鈕、勾選、拖曳結束這類「一次完成」的動作，立刻記成一步；打字和滑桿拖動則等停下來再記
 // 開始下一個動作前，先把還沒記下的修改存成獨立一步，避免和接下來的拖曳合併成同一步
-document.addEventListener('pointerdown',()=>histCheck(),true);
-document.addEventListener('focusin',()=>histCheck(),true);
-document.addEventListener('click',()=>setTimeout(histCheck,0));
-document.addEventListener('change',()=>setTimeout(histCheck,0));
+const igOpenNow=()=>!$('#igTool').hidden;
+const anyCheck=()=>igOpenNow()?igCheck():histCheck();
+document.addEventListener('pointerdown',anyCheck,true);
+document.addEventListener('focusin',anyCheck,true);
+document.addEventListener('click',()=>setTimeout(anyCheck,0));
+document.addEventListener('change',()=>setTimeout(anyCheck,0));
+document.addEventListener('pointerup',()=>{if(igOpenNow()) setTimeout(igCheck,0);});
+document.addEventListener('click',e=>{if(!$('#igHistPop').hidden&&!e.target.closest('#igHistPop')&&!e.target.closest('#igHistBtn')){$('#igHistPop').hidden=true;$('#igHistBtn').setAttribute('aria-expanded','false');}});
 cv.addEventListener('pointerup',()=>setTimeout(histCheck,0));
 document.addEventListener('click',e=>{if(!$('#histPop').hidden&&!e.target.closest('#histPop')&&!e.target.closest('#histBtn')){$('#histPop').hidden=true;$('#histBtn').setAttribute('aria-expanded','false');}});
 document.addEventListener('keydown',e=>{
@@ -3039,6 +3213,12 @@ document.addEventListener('keydown',e=>{
   const t=e.target, typing=t&&(t.tagName==='TEXTAREA'||(t.tagName==='INPUT'&&/^(text|number|search|email|url)$/i.test(t.type)));
   if(typing) return;
   const k=e.key.toLowerCase();
+  if(igOpenNow()){
+    if(k==='z'&&!e.shiftKey){e.preventDefault();igCheck();igGo(IGH.i-1);}
+    else if((k==='z'&&e.shiftKey)||k==='y'){e.preventDefault();igGo(IGH.i+1);}
+    if(!$('#igHistPop').hidden) igHistUI();
+    return;
+  }
   if(k==='z'&&!e.shiftKey){e.preventDefault();histCheck();histGo(HIST.i-1);}
   else if((k==='z'&&e.shiftKey)||k==='y'){e.preventDefault();histGo(HIST.i+1);}
   else return;
