@@ -1,5 +1,5 @@
 // 咔嚓印印 離線快取：更新網站時把版本號 +1
-const CACHE = 'kacha-v23';
+const CACHE = 'kacha-v24';
 const CORE = [
   './', './index.html', './manifest.webmanifest', './terms.html', './privacy.html', './contact.html', './legal.css',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png',

@@ -1452,7 +1452,11 @@ function updateBar(L){
     if(!L.items.length) html+=`<span class="tag warn">這張紙放不下「${t.name}」，換大一點的紙或把留白調小</span>`;
     else if(!t.page) html+=`<span class="tag soft">${t.name} ×${L.items.length}（${fmt(L.items[0].def.w)}×${fmt(L.items[0].def.h)}mm）</span>`;
   }
-  if(S.cal.s!==1||S.cal.l!==1) html+=`<span class="tag" style="background:var(--butter-soft)">尺寸已校正 短${(S.cal.s*100).toFixed(1)}%・長${(S.cal.l*100).toFixed(1)}%</span>`;
+  if(S.cal.s!==1||S.cal.l!==1){
+    if(L.items.length&&calClamped(L)){const f=calXY(L), sh=L.W<=L.H?f.x:f.y, lo=L.W<=L.H?f.y:f.x;
+      html+=`<span class="tag warn" title="這個版型貼滿或接近紙邊，再放大就會超出紙張被切掉，所以校正只放大到碰到紙邊為止">尺寸校正受限 短${(sh*100).toFixed(1)}%・長${(lo*100).toFixed(1)}%（版型太靠近紙邊）</span>`;}
+    else html+=`<span class="tag" style="background:var(--butter-soft)">尺寸已校正 短${(S.cal.s*100).toFixed(1)}%・長${(S.cal.l*100).toFixed(1)}%</span>`;
+  }
   let low=0;const seen=new Set();
   L.items.forEach(it=>it.def.slots.forEach((s,j)=>{const k=key(it,j);if(seen.has(k)) return;seen.add(k);
     const st=S.slots[k];if(st&&photoDpi(s,st)<150) low++;}));
@@ -2092,10 +2096,22 @@ $('#dlCalib').addEventListener('click',async()=>{
 });
 
 /* ---------- size calibration ---------- */
+function calRaw(L){return L.W<=L.H?{x:S.cal.s,y:S.cal.l}:{x:S.cal.l,y:S.cal.s};}
+// 校正放大時，內容不能被推出紙張外：每個方向最多只放大到版型碰到紙邊為止
+function calLimit(L){
+  let x1=Infinity,y1=Infinity,x2=-Infinity,y2=-Infinity;
+  (L.items||[]).forEach(it=>{const fw=it.rot?it.def.h:it.def.w, fh=it.rot?it.def.w:it.def.h;
+    x1=Math.min(x1,it.x);y1=Math.min(y1,it.y);x2=Math.max(x2,it.x+fw);y2=Math.max(y2,it.y+fh);});
+  if(!isFinite(x1)) return {x:Infinity,y:Infinity};
+  const cx=L.W/2, cy=L.H/2, lim=(c,a,b,W)=>Math.min(a<c-1e-6?c/(c-a):Infinity, b>c+1e-6?(W-c)/(b-c):Infinity);
+  return {x:lim(cx,x1,x2,L.W),y:lim(cy,y1,y2,L.H)};
+}
 function calXY(L){
   if(S.noCal) return {x:1,y:1};
-  return L.W<=L.H?{x:S.cal.s,y:S.cal.l}:{x:S.cal.l,y:S.cal.s};
+  const r=calRaw(L), m=calLimit(L);
+  return {x:r.x>1?Math.max(1,Math.min(r.x,m.x)):r.x, y:r.y>1?Math.max(1,Math.min(r.y,m.y)):r.y};
 }
+function calClamped(L){const r=calRaw(L), f=calXY(L);return Math.abs(r.x-f.x)>0.0005||Math.abs(r.y-f.y)>0.0005;}
 // 內建預設補正：依實際門市列印量測。短邊 = 4×6 的 101.6mm 方向，長邊 = 152.4mm 方向。
 // 7-11 ibon 4×6：韓系小卡 55×85mm（85 沿短邊、55 沿長邊）實印為 54×78mm。
 const PRESET_CAL={
@@ -2135,7 +2151,7 @@ function checkCalOverflow(){
   L.items.forEach(it=>{const fw=it.rot?it.def.h:it.def.w, fh=it.rot?it.def.w:it.def.h;
     const x1=cx+(it.x-cx)*f.x, x2=cx+(it.x+fw-cx)*f.x, y1=cy+(it.y-cy)*f.y, y2=cy+(it.y+fh-cy)*f.y;
     if(x1<0||y1<0||x2>L.W||y2>L.H) over=true;});
-  if(over) toast('補正後有內容超出紙張邊緣，會被切掉；可把紙張留白調大或減少數量');
+  if(over||calClamped(L)) toast('這個版型太靠近紙邊，校正只會放大到碰到紙邊為止，不會被切掉；想要完整校正可把紙張留白調大');
 }
 function refreshCalTpl(L){
   const ids=tplsInLayout(L), sel=$('#calTpl'), cur=sel.value;
